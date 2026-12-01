@@ -1,7 +1,5 @@
 {
   "rules": {
-    ".read": false,
-    ".write": false,
     "guestbook": {
       ".read": true,
       "$commentId": {
