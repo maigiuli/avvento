@@ -1,7 +1,7 @@
 // Una frase per ogni giorno. Scrivi il testo tra le virgolette.
 // Lascia "" se un giorno non deve avere frase.
 window.FRASI = {
-  1: "Parola di oggi: *ESSERCI*. Il brano è gioioso, ti fa venir voglia di saltellare, eppure è una richiesta di aiuto, di esserci in un momento difficile. Un inizio che è un misto tra gioia e dolore. \n Indovina il cantante/gruppo. Indizio: il mio supervisor di Zurigo (nome) + il re.",
+  1: "Parola di oggi: *ESSERCI*. Il brano è gioioso, ti fa venir voglia di saltellare, eppure è una richiesta di aiuto, di esserci in un momento difficile. Un inizio che è un misto tra gioia e dolore. \n Indovina il cantante/gruppo. Indizio: il mio supervisor di Zurigo (nome) + il re. \n Fagiolata del giorno: helohelohelohelohelohelohelo con le mani in testa a campana",
   2: "Parola di oggi: *(NO) RIMORSO*. Rimorso: Pancugolo. Si fa quel che si può. Se scegliamo con il senno del presente, allora forse non ha senso giudicarsi con il senno del poi. \n Indovina il cantante/gruppo. Indizio: ci sono in tanti universi paralleli",
   3: "Parola di oggi: *VOCE*. La musica esprime quello che a parola non siamo in grado di dire, l'indicibile dell'emozione. Indovina il cantante/gruppo. Indizio: era noto come il Molleggiato, forse questo non ti aiuta però. Il suo nome contiene quasi per intero il contrario di veloce. AH! E' bravissimo a parlare in inglese.",
   4: "Parola di oggi: *SPAZIO TEMPO*. Manca sempre spazio, manca sempre tempo. Non si possono creare, solo riempirli con la follia e scolpirli in un ricordo. Indovina il cantante/gruppo. Indizio: sono spesso d'accordo con lui a X-factor.",
