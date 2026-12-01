@@ -1,4 +1,19 @@
 <!DOCTYPE html>
+<!--
+  CALENDARIO DELL'AVVENTO (versione con audio)
+
+  File del sito:
+    index.html  -> questa pagina (grafica e funzionamento)
+    frasi.js    -> la frase di ogni giorno (da modificare)
+    img/        -> un'immagine per giorno: 01.jpg ... 24.jpg (anche .png, .webp)
+    audio/      -> una canzone per giorno: 01.mp3 ... 24.mp3 (anche .m4a)
+
+  In questo file puoi cambiare:
+    - SANTI (cerca "var SANTI"): il santo del giorno mostrato in fondo a ogni casella
+    - XMAS e INSTR: le emoji sopra le caselle
+    - le papere di sfondo (cerca "DUCK")
+    - ?test nell'indirizzo del sito: mostra l'interruttore che sblocca tutte le caselle
+-->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -31,6 +46,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h2{margin:0 0 10px;color:var(--gold)}
 dialog img{max-width:100%;max-height:40vh;width:auto;height:auto;object-fit:contain;border-radius:10px;display:block;margin:0 auto 12px}
 dialog audio{width:100%;margin:8px 0}
+.santo{margin-top:14px;padding-top:10px;border-top:1px dashed rgba(255,248,234,.45);font-size:.95rem}
+.santo b{display:block;color:var(--gold);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
 .phrase{white-space:pre-line;font-size:1.15rem;line-height:1.5;font-style:italic;margin:10px 0}
 .close{display:block;margin:14px 0 0 auto;background:var(--gold);color:#3a2705;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:bold;cursor:pointer}
 </style>
@@ -52,6 +69,16 @@ dialog audio{width:100%;margin:8px 0}
   var YEAR = new Date().getFullYear();
   var FRASI = window.FRASI || {};
   var testMode = false;
+  /* Santo del giorno: l'elemento 1 e' il 1 dicembre, il 24 e' il 24 dicembre.
+     Per cambiarlo basta modificare il testo tra gli apici. */
+  var SANTI = [null,
+    'Sant’Eligio, Sant’Asano','Santa Bibiana, San Savino','San Francesco Saverio','Santa Barbara, San Giovanni Damasceno',
+    'San Giulio martire','San Nicola','Sant’Ambrogio vescovo','Immacolata Concezione della Beata Vergine Maria',
+    'San Siro vescovo','Madonna di Loreto','San Damaso I papa','Santa Giovanna Francesca di Chantal',
+    'Santa Lucia','San Giovanni della Croce, San Pompeo','Beata Maria Vittoria De Fornari, San Valeriano','Sant’Adone',
+    'San Lazzaro di Betania','San Graziano','Santa Fausta, San Dario','San Liberato',
+    'San Pietro Canisio','Santa Francesca Cabrini','San Giovanni da Kety, Santa Vittoria','San Delfino, Sante Irmina e Adele (Vigilia di Natale)'];
+  /* Emoji sopra le caselle: dispari = natalizie, pari = musicali */
   var XMAS = ['🎄','⛄','🎁','⭐','🕯️','🦌','🍪','🧦','❄️','🛷','🍬','🎅'];
   var INSTR = ['🎸','🎹','🎺','🥁','🎻','🎤','🎷','🎧','🎼','🔔','🎵','🎙️'];
   var grid = document.getElementById('grid'), dlg = document.getElementById('dlg'), statusEl = document.getElementById('status');
@@ -135,6 +162,12 @@ dialog audio{width:100%;margin:8px 0}
     if (f){ var p = document.createElement('div'); p.className = 'phrase'; fillPhrase(p, String(f)); dlg.appendChild(p); }
     var au = document.createElement('audio'); au.controls = true; au.preload = 'none'; dlg.appendChild(au);
     tryChain(au, 'audio/' + pad(n), ['.mp3','.m4a','.ogg','.wav']);
+    /* In fondo, dopo immagine, testo e audio: il santo del giorno */
+    if (SANTI[n]){
+      var sd = document.createElement('div'); sd.className = 'santo';
+      var sb = document.createElement('b'); sb.textContent = 'Santo del giorno';
+      sd.appendChild(sb); sd.appendChild(document.createTextNode(SANTI[n])); dlg.appendChild(sd);
+    }
     var c = document.createElement('button'); c.className = 'close'; c.textContent = 'Chiudi';
     c.addEventListener('click', function(){ au.pause(); dlg.close(); });
     dlg.appendChild(c);
