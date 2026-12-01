@@ -338,10 +338,10 @@ dialog audio{width:100%;margin:8px 0}
     if (old) old();
     container.replaceChildren();
     const title = document.createElement('h3');
-    title.textContent = 'Commenti del ' + day + ' dicembre 💬';
+    title.textContent = 'Commenti';
     const intro = document.createElement('p');
     intro.className = 'comments-intro';
-    intro.textContent = 'Questa conversazione è pubblica: tutti possono leggere e aggiungere un messaggio.';
+    intro.textContent = 'a tuo rischio e pericolo';
     const form = document.createElement('form');
     form.className = 'comment-form';
     form.innerHTML = '<label>Il tuo nome <input name="name" maxlength="30" required autocomplete="nickname" placeholder="Come ti chiami?" /></label><label>Il tuo commento <textarea name="message" maxlength="500" required placeholder="Scrivi un pensiero su questa giornata..."></textarea></label><button type="submit">Pubblica il commento</button><p class="comment-status" aria-live="polite">Caricamento…</p>';
